@@ -1,0 +1,258 @@
+modules:
+  jira:issuePanel:
+    - key: readytoship-issue-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      render: native
+      title: ReadyToShip
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:projectPage:
+    - key: readytoship-release-page
+      resource: release-page
+      resolver:
+        function: resolver
+      title: ReadyToShip
+  rovo:agent:
+    - key: readytoship-release-captain
+      name: ReadyToShip Release Captain
+      description: Tells your team if a Jira issue or release can ship, each task's
+        status and do-first order, what blocks it, and what was already decided.
+      prompt: resource:agent-prompt;release-captain.txt
+      conversationStarters:
+        - Is this issue ready to ship?
+        - What is blocking our next release?
+        - What have we already decided for this release?
+        - Draft release notes for this version
+        - What is the fastest way to get our release to green?
+        - What if we resolve our blocker and descope the riskiest story?
+        - Write a Go/No-Go brief for leadership
+      actions:
+        - assess-issue-readiness
+        - assess-release-readiness
+        - find-ship-blockers
+        - get-decision-log
+        - simulate-release-scenario
+        - plan-path-to-green
+        - draft-go-no-go-brief
+  rovo:mcp:
+    - key: readytoship-mcp
+      name: ReadyToShip MCP
+      tools:
+        - assess-issue-readiness
+        - assess-release-readiness
+        - find-ship-blockers
+        - get-decision-log
+        - simulate-release-scenario
+        - plan-path-to-green
+        - draft-go-no-go-brief
+  action:
+    - key: assess-issue-readiness
+      name: Assess issue readiness
+      function: assessIssueFn
+      actionVerb: GET
+      description: |
+        Score one Jira issue (0-100) with its status, do-first order, what it waits on, what it feeds and next actions.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: The Jira issue key, for example SHIP-42. Leave empty to use the
+            issue the user is viewing.
+        preset:
+          title: Strictness
+          type: string
+          required: false
+          description: How strict to be. One of startup, standard (default) or strict.
+    - key: assess-release-readiness
+      name: Assess release readiness
+      function: assessReleaseFn
+      actionVerb: GET
+      description: |
+        Score a Jira release (sub-tasks included): the verdict sentence, the five-status split with task counts, the 3 tasks to do first and why, and what is blocked or missing. Same numbers and words as the ReadyToShip page.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example SHIP. Leave empty to use the
+            current project.
+        version:
+          title: Fix version
+          type: string
+          required: true
+          description: The name of the fix version (release), for example 2.4.0.
+        preset:
+          title: Strictness
+          type: string
+          required: false
+          description: How strict to be. One of startup, standard (default) or strict.
+    - key: find-ship-blockers
+      name: Find ship blockers
+      function: findBlockersFn
+      actionVerb: GET
+      description: |
+        List only the unresolved blockers for a Jira release and what to do about each one.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key. Leave empty to use the current project.
+        version:
+          title: Fix version
+          type: string
+          required: true
+          description: The name of the fix version (release).
+    - key: get-decision-log
+      name: Get decision log
+      function: decisionLogFn
+      actionVerb: GET
+      description: |
+        Return the decisions already recorded in the descriptions and comments of a Jira release's issues ("Decision: ..." lines).
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key. Leave empty to use the current project.
+        version:
+          title: Fix version
+          type: string
+          required: true
+          description: The name of the fix version (release).
+    - key: simulate-release-scenario
+      name: Simulate release scenario
+      function: simulateReleaseFn
+      actionVerb: GET
+      description: |
+        What-if: re-score a release as if issues were finished (with what they wait on) or blockers resolved. Returns the score before and after with the same verdict sentence as the page and chat. Nothing in Jira changes.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example SHIP. Leave empty to use the
+            current project.
+        version:
+          title: Fix version
+          type: string
+          required: true
+          description: The name of the fix version (release), for example 2.4.0.
+        descope:
+          title: Issues to descope
+          type: string
+          required: false
+          description: Comma-separated issue keys to pretend are moved to a later release,
+            for example SHIP-105.
+        resolveBlockers:
+          title: Blockers to resolve
+          type: string
+          required: false
+          description: Comma-separated keys of blocking issues to pretend are resolved,
+            for example SHIP-140.
+        finish:
+          title: Issues to finish
+          type: string
+          required: false
+          description: Comma-separated issue keys to pretend are done, for example SHIP-106. What they wait on is finished too.
+        preset:
+          title: Strictness
+          type: string
+          required: false
+          description: How strict to be. One of startup, standard (default) or strict.
+    - key: plan-path-to-green
+      name: Plan path to green
+      function: planPathFn
+      actionVerb: GET
+      description: |
+        The best path for a Jira release: each move in order with the score after it, and the move after which the release is Ready (score at the mark and nothing blocked). Same moves as the ReadyToShip Plan tab. Read-only.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example SHIP. Leave empty to use the
+            current project.
+        version:
+          title: Fix version
+          type: string
+          required: true
+          description: The name of the fix version (release), for example 2.4.0.
+        targetScore:
+          title: Target score
+          type: integer
+          required: false
+          description: The score to reach (1-100). Defaults to the Ready to ship line of
+            the scoring style (80 for standard).
+        preset:
+          title: Strictness
+          type: string
+          required: false
+          description: How strict to be. One of startup, standard (default) or strict.
+    - key: draft-go-no-go-brief
+      name: Draft Go/No-Go brief
+      function: goNoGoBriefFn
+      actionVerb: GET
+      description: |
+        Writes a one-page Go/No-Go brief for a Jira release in Markdown - the verdict sentence, progress, blockers, the fastest way to Ready, decisions already made and what is shipping - ready to paste into Slack, Confluence or email. Read-only.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example SHIP. Leave empty to use the
+            current project.
+        version:
+          title: Fix version
+          type: string
+          required: true
+          description: The name of the fix version (release), for example 2.4.0.
+        preset:
+          title: Strictness
+          type: string
+          required: false
+          description: How strict to be. One of startup, standard (default) or strict.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: assessIssueFn
+      handler: index.assessIssueAction
+    - key: assessReleaseFn
+      handler: index.assessReleaseAction
+    - key: findBlockersFn
+      handler: index.findBlockersAction
+    - key: decisionLogFn
+      handler: index.decisionLogAction
+    - key: simulateReleaseFn
+      handler: index.simulateReleaseAction
+    - key: planPathFn
+      handler: index.planPathAction
+    - key: goNoGoBriefFn
+      handler: index.goNoGoBriefAction
+resources:
+  - key: issue-panel
+    path: src/frontend/issue-panel.jsx
+  - key: release-page
+    path: static/release-page
+  - key: agent-prompt
+    path: resource/agent
+app:
+  id: ari:cloud:ecosystem::app/fad6073e-1d1b-484c-aaea-88cbd68b450d
+  runtime:
+    name: nodejs24.x
+  # Atlassian requires app.rovo metadata for rovo:mcp apps from January 5, 2027 (forge lint warns about it).
+  # Checked Dec 13, 2026: the @forge/manifest 13.10.0 validator (latest stable, used by forge lint and our
+  # manifest check) still rejects it with "app should NOT have additional property 'rovo'", so it stays
+  # commented out. Uncomment this block once the validator accepts it:
+  # rovo:
+  #   tag: readytoship
+  #   description: Ship-readiness scores, blockers and decision logs for Jira issues and releases
+  #   keywords:
+  #     - release-readiness
+  #     - blockers
+  #     - decisions
+permissions:
+  scopes:
+    - read:jira-work

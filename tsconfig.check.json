@@ -1,0 +1,2 @@
+{ "compilerOptions": { "allowJs": true, "checkJs": true, "noEmit": true, "jsx": "react-jsx", "module": "esnext", "moduleResolution": "bundler", "target": "es2022", "skipLibCheck": true, "strict": false, "allowImportingTsExtensions": false },
+  "include": ["src/frontend/*.jsx", "src/custom-ui/**/*.jsx", "src/index.js"] }

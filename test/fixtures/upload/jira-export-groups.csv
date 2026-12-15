@@ -1,0 +1,7 @@
+Summary,Issue key,Issue id,Status,Assignee,Priority,Fix Version,Fix Version,Epic Link,Parent summary,Inward issue link (Blocks)
+Buy the domain,WEB-1,10001,Done,Ana Ruiz,High,Launch,,,Setup,
+Set up hosting,WEB-2,10002,To Do,Ana Ruiz,Medium,Launch,,,Setup,WEB-1
+Design the home page,WEB-3,10003,In Progress,Ben Cole,Medium,Launch,,,Build,
+Write the launch copy,WEB-4,10004,To Do,Ben Cole,Medium,Launch,,,Build,WEB-3
+Publish the site,WEB-5,10005,To Do,,Highest,Launch,,,Launch,"WEB-2"
+Review with the team,WEB-6,10006,To Do,Ana Ruiz,Low,Launch,,,Launch,WEB-5

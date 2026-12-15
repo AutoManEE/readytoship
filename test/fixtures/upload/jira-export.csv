@@ -1,0 +1,7 @@
+Summary,Issue key,Issue id,Status,Assignee,Priority,Due date,Inward issue link (Blocks),Inward issue link (Blocks),Parent summary
+Add dark mode toggle,EASY-1,10001,Done,Ana Ruiz,High,,,,
+Fix typo on login screen,EASY-2,10002,Done,Ben Cole,Low,,,,
+Update onboarding copy,EASY-3,10003,In Progress,Ben Cole,Medium,17/Dec/26,,,,Onboarding
+Export settings to a file,EASY-4,10004,To Do,Ana Ruiz,Medium,18/Dec/26,EASY-3,,,
+Add help link to the footer,EASY-5,10005,To Do,,Medium,19/Dec/26,,,,
+Write release notes,EASY-6,10006,To Do,Ana Ruiz,Medium,19/Dec/26,EASY-4,EASY-5,Docs

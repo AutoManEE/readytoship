@@ -1,0 +1,7 @@
+Website Launch
+- Buy the domain [done]
+- Design the home page [in progress]
+- Write the launch copy (depends on 2)
+- Set up hosting (depends on 1)
+- Publish the site (depends on 3, 4)
+- Review with the team

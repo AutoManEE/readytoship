@@ -1,0 +1,7 @@
+{ "issues": [
+  { "key": "WEB-1", "fields": { "summary": "Buy the domain", "status": { "name": "Done" }, "parent": { "key": "WEB-90", "fields": { "summary": "Setup" } }, "issuelinks": [], "fixVersions": [{ "name": "Launch" }] } },
+  { "key": "WEB-2", "fields": { "summary": "Set up hosting", "status": { "name": "To Do" }, "parent": { "key": "WEB-90", "fields": { "summary": "Setup" } }, "issuelinks": [{ "type": { "name": "Blocks" }, "inwardIssue": { "key": "WEB-1" } }], "fixVersions": [{ "name": "Launch" }] } },
+  { "key": "WEB-3", "fields": { "summary": "Design the home page", "status": { "name": "In Progress" }, "epic": { "name": "Build" }, "issuelinks": [], "fixVersions": [{ "name": "Launch" }] } },
+  { "key": "WEB-4", "fields": { "summary": "Write the launch copy", "status": { "name": "To Do" }, "epic": { "name": "Build" }, "issuelinks": [{ "type": { "name": "Blocks" }, "inwardIssue": { "key": "WEB-3" } }], "fixVersions": [{ "name": "Launch" }] } },
+  { "key": "WEB-5", "fields": { "summary": "Publish the site", "status": { "name": "To Do" }, "issuelinks": [{ "type": { "name": "Blocks" }, "inwardIssue": { "key": "WEB-2" } }], "fixVersions": [{ "name": "Go live" }] } },
+  { "key": "WEB-6", "fields": { "summary": "Review with the team", "status": { "name": "To Do" }, "issuelinks": [{ "type": { "name": "Blocks" }, "inwardIssue": { "key": "WEB-5" } }], "fixVersions": [{ "name": "Go live" }] } } ] }

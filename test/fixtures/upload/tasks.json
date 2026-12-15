@@ -1,0 +1,7 @@
+{ "name": "Website Launch", "tasks": [
+  { "id": 1, "title": "Buy the domain", "status": "Done" },
+  { "id": 2, "title": "Design the home page", "status": "In Progress" },
+  { "id": 3, "title": "Write the launch copy", "status": "To Do", "dependsOn": [2] },
+  { "id": 4, "title": "Set up hosting", "status": "To Do", "dependsOn": [1] },
+  { "id": 5, "title": "Publish the site", "status": "To Do", "dependsOn": [3, 4] },
+  { "id": 6, "title": "Review with the team", "status": "To Do", "dependsOn": [5] } ] }

@@ -1,0 +1,4 @@
+{ "issues": [
+  { "key": "WEB-1", "fields": { "summary": "Buy the domain", "status": { "name": "Done" }, "assignee": { "displayName": "Ana Ruiz" }, "issuelinks": [], "fixVersions": [{ "name": "Launch" }] } },
+  { "key": "WEB-2", "fields": { "summary": "Design the home page", "status": { "name": "In Progress" }, "assignee": { "displayName": "Ben Cole" }, "issuelinks": [{ "type": { "name": "Blocks" }, "inwardIssue": { "key": "WEB-1" } }], "fixVersions": [{ "name": "Launch" }] } },
+  { "key": "WEB-3", "fields": { "summary": "Publish the site", "status": { "name": "To Do" }, "assignee": null, "duedate": "2026-12-20", "issuelinks": [{ "type": { "name": "Blocks" }, "inwardIssue": { "key": "WEB-2" } }], "fixVersions": [{ "name": "Launch" }] } } ] }

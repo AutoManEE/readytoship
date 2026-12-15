@@ -1,0 +1,36 @@
+{
+  "name": "readytoship-forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ReadyToShip by AutoManEE - ship-readiness scores, blockers and decision logs for Jira releases (Atlassian Forge app with a Rovo agent and MCP tools).",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "demo": "node scripts/demo-report.js",
+    "demo:scenarios": "node scripts/scenario-report.js",
+    "check:ui": "esbuild src/frontend/issue-panel.jsx --bundle --outdir=.check-build --external:@forge/* --log-level=warning && esbuild src/index.js --bundle --platform=node --outfile=.check-build/index.js --external:@forge/* --log-level=warning && node scripts/build-ui.mjs",
+    "seed:demo": "node scripts/seed-jira-demo.mjs",
+    "seed:demo:dry": "node scripts/seed-jira-demo.mjs --dry-run",
+    "seed:launch:dry": "node scripts/seed-jira-demo.mjs --dry-run --scenario launch",
+    "seed:easy:dry": "node scripts/seed-jira-demo.mjs --dry-run --scenario easy",
+    "seed:hard:dry": "node scripts/seed-jira-demo.mjs --dry-run --scenario hard",
+    "record:plan": "node scripts/record-demo.mjs --plan",
+    "build:ui": "node scripts/build-ui.mjs",
+    "preview:ui": "node scripts/build-ui.mjs --preview",
+    "video:mux": "node scripts/mux-demo.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@forge/manifest": "^13.10.0",
+    "@types/react": "^18.3.32",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "typescript": "^5.9.3"
+  }
+}

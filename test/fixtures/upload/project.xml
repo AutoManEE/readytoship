@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+  <Name>Website Launch</Name>
+  <Title>Website Launch</Title>
+  <Tasks>
+    <Task><UID>0</UID><Name>Website Launch</Name><OutlineNumber>0</OutlineNumber><Summary>1</Summary></Task>
+    <Task><UID>1</UID><Name>Prepare</Name><OutlineNumber>1</OutlineNumber><Summary>1</Summary></Task>
+    <Task><UID>2</UID><Name>Buy the domain</Name><OutlineNumber>1.1</OutlineNumber><Summary>0</Summary><PercentComplete>100</PercentComplete><Finish>2026-12-10T17:00:00</Finish></Task>
+    <Task><UID>3</UID><Name>Set up hosting</Name><OutlineNumber>1.2</OutlineNumber><Summary>0</Summary><PercentComplete>0</PercentComplete><Finish>2026-12-14T17:00:00</Finish><PredecessorLink><PredecessorUID>2</PredecessorUID><Type>1</Type></PredecessorLink></Task>
+    <Task><UID>4</UID><Name>Build</Name><OutlineNumber>2</OutlineNumber><Summary>1</Summary></Task>
+    <Task><UID>5</UID><Name>Design the home page</Name><OutlineNumber>2.1</OutlineNumber><Summary>0</Summary><PercentComplete>50</PercentComplete></Task>
+    <Task><UID>6</UID><Name>Write the launch copy</Name><OutlineNumber>2.2</OutlineNumber><Summary>0</Summary><PercentComplete>0</PercentComplete><PredecessorLink><PredecessorUID>5</PredecessorUID><Type>1</Type></PredecessorLink></Task>
+    <Task><UID>7</UID><Name>Publish the site</Name><OutlineNumber>3</OutlineNumber><Summary>0</Summary><PercentComplete>0</PercentComplete><Finish>2026-12-20T17:00:00</Finish><PredecessorLink><PredecessorUID>3</PredecessorUID><Type>1</Type></PredecessorLink><PredecessorLink><PredecessorUID>6</PredecessorUID><Type>1</Type></PredecessorLink></Task>
+  </Tasks>
+</Project>

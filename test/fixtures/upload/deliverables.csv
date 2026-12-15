@@ -1,0 +1,7 @@
+ID,Task,Status,Owner,Due date,Depends on,Deliverable
+1,Add dark mode toggle,Done,Ana Ruiz,,,
+2,Fix typo on login screen,Done,Ben Cole,,,
+3,Update onboarding copy,In Progress,Ben Cole,2026-12-17,,Onboarding
+4,Export settings to a file,To Do,Ana Ruiz,2026-12-18,3,
+5,Add help link to the footer,To Do,,2026-12-19,,
+6,Write release notes,To Do,Ana Ruiz,2026-12-19,"4, 5",Docs
